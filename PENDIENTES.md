@@ -16,3 +16,8 @@
 - Kiabi: su web no deja leer fotos ni listados por talla; las 3 prendas van con ilustración.
 - Jack & Jones j06 (chino wide leg) y j07 (sobrecamisa): enlaces de la web de Austria/Francia; buscar la ficha española.
 - adidas a01: confirmar en la ficha que queda la 3XL.
+
+## Marcas de referentes (21 nov 2026)
+- 6IXT4OUR (Spicy Jaime): tienda con contraseña (Black Friday); tallas hasta 2XL. Revisar guía cuando abra.
+- ScrapWorld (ByCalitos): web cerrada. ScrapWorld x Clarks Wallabee en Footdistrict (117 €, tallas 40,5–46): falta leer color y ficha.
+- Peseta Studio (NotDumas): gafas de sol (talla única); su web no se pudo leer.

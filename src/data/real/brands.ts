@@ -18,6 +18,7 @@ export const REAL_BRANDS: Brand[] = [
   { id: 'uo', name: 'Urban Outfitters', demo: false, blurb: 'Streetwear y marcas propias (BDG, iets frans…).', sizingNote: 'Guía general de la tienda; en sus marcas baggy la prenda ya viene holgada.', store: 'urbanoutfitters.com', url: 'https://www.urbanoutfitters.com/es-es/mens-clothing', markets: ['ES', 'UE'] },
   { id: 'jackjones', name: 'Jack & Jones Plus Size', demo: false, blurb: 'Básicos, vaqueros y sudaderas en tallas grandes (hasta 8XL y 56).', sizingNote: 'Guía Plus Size oficial; da un valor por talla y repartimos el rango entre tallas. Mira en la ficha qué tallas quedan.', store: 'jackjones.com', url: 'https://www.jackjones.com/es-es/tallas-grandes', markets: ['ES', 'UE'] },
   { id: 'adidas', name: 'adidas', demo: false, blurb: 'Sudaderas y chándal; ropa hasta 3XL (algunas hasta 4XL).', sizingNote: 'Guía oficial de adidas.es. Mira en la ficha si queda tu talla.', store: 'adidas.es', url: 'https://www.adidas.es/hombre-ropa', markets: ['ES', 'UE'] },
+  { id: 'nike', name: 'Nike', demo: false, blurb: 'Sudaderas y pantalones Club, de XS a 3XL (algunos modelos, 4XL).', sizingNote: 'Guía oficial de Nike en pulgadas, pasada a cm. Mira en la ficha qué tallas quedan.', store: 'nike.com', url: 'https://www.nike.com/es/w/hombre-club-fleece-ropa-6ymx6za5r7sznik1', markets: ['ES', 'UE'] },
   { id: 'kiabi', name: 'Kiabi', demo: false, blurb: 'Tallas grandes de hombre hasta 7XL y 72, a buen precio.', sizingNote: 'Guía oficial de tallas grandes (3XL–7XL y 54–72). Mira en la ficha si queda tu talla.', store: 'kiabi.es', url: 'https://www.kiabi.es/v/tallas-grandes-hombre', markets: ['ES'] },
   { id: 'dutti', name: 'Massimo Dutti', demo: false, blurb: 'Sastrería y clásicos.', sizingNote: 'No hemos podido leer su guía de tallas: consúltala en la ficha del producto.', store: 'massimodutti.com', markets: ['ES', 'UE'] },
 ];
@@ -170,6 +171,26 @@ REAL_CHARTS.push(
     rows: [['54', 118, 128], ['58', 122, 132], ['60', 126, 136], ['62', 130, 140], ['64', 134, 144], ['66', 138, 148], ['68', 142, 152], ['70', 146, 156], ['72', 150, 160]]
       .map(([size, w, h]) => ({ size: String(size), waist: [Number(w) - 2, Number(w) + 2] as [number, number], hip: [Number(h) - 2, Number(h) + 2] as [number, number] })),
     note: 'Kiabi da un valor de cintura y cadera por talla (62 = cintura 130, cadera 140 cm). El rango es ±2 cm.',
+  },
+);
+
+// Nike (21 nov 2026): guía oficial en pulgadas; 1 pulgada = 2,54 cm.
+const NIKE_TOPS = 'https://www.nike.com/my/size-fit/mens-tops-alpha';
+const NIKE_UNISEX = 'https://www.nike.com/es/size-fit/ropa-unisex-tallas-por-letras-basadas-en-hombre';
+const inch = (a: number, b: number): [number, number] => [Math.round(a * 25.4) / 10, Math.round(b * 25.4) / 10];
+REAL_CHARTS.push(
+  {
+    brandId: 'nike', group: 'tops', title: 'Nike · hombre · partes de arriba', sourceUrl: NIKE_TOPS, derived: true,
+    rows: ([['XS', 31.5, 35, 25.5, 29], ['S', 35, 37.5, 29, 32], ['M', 37.5, 41, 32, 35], ['L', 41, 44, 35, 38], ['XL', 44, 48.5, 38, 43],
+      ['XXL', 48.5, 53.5, 43, 47.5], ['3XL', 53.5, 58, 47.5, 52.5], ['4XL', 58, 63, 52.5, 57]] as [string, number, number, number, number][])
+      .map(([size, c1, c2, w1, w2]) => ({ size, chest: inch(c1, c2), waist: inch(w1, w2) })),
+    note: 'Guía oficial de Nike en pulgadas, pasada a cm. Nike también da la cadera; aquí usamos pecho y cintura, como en el resto de marcas para partes de arriba.',
+  },
+  {
+    brandId: 'nike', group: 'bottoms', title: 'Nike · hombre · pantalones por letras', sourceUrl: NIKE_UNISEX, derived: true,
+    rows: ([['XS', 25.5, 29], ['S', 29, 32], ['M', 32, 35], ['L', 35, 38], ['XL', 38, 43], ['XXL', 43, 47.5], ['3XL', 47.5, 52.5], ['4XL', 52.5, 57]] as [string, number, number][])
+      .map(([size, a, b]) => ({ size, waist: inch(a, b) })),
+    note: 'Guía oficial de Nike (tallas por letras basadas en las de hombre), cintura en pulgadas pasada a cm.',
   },
 );
 
