@@ -301,3 +301,27 @@ function byGarment(product: Product, m: Measurements, base: SizeRec, brandName: 
   if (stock && !stock.inStock) rec.stockWarning = `La talla ${pick} no se podía comprar cuando consultamos la ficha.`;
   return rec;
 }
+
+// ── Encaje para el generador de looks ──
+// good: hay tabla y tus medidas caen dentro (o a menos de `tol` cm) de la talla recomendada, y esa talla se puede comprar.
+// bad: la talla más cercana te queda lejos o no se puede comprar.
+// unknown: sin tabla, sin medidas o talla única de prenda no medible.
+export type FitVerdict = 'good' | 'unknown' | 'bad';
+const parseRange = (s: string): Range | null => {
+  const m = s.replace(/,/g, '.').match(/^(-?[\d.]+)–(-?[\d.]+)$/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+};
+export function fitVerdict(product: Product, m: Measurements, fitPref: Profile['fitPreference'], tol = 3): FitVerdict {
+  const r = recommendSize(product, m, fitPref);
+  if (r.status === 'onesize') return 'good';
+  if (r.status !== 'ok') return 'unknown';
+  if (r.stockWarning) return 'bad';
+  let worst = 0;
+  for (const x of r.measures) {
+    if (x.user == null) continue;
+    const rg = parseRange(x.range);
+    if (!rg) continue;
+    worst = Math.max(worst, out(x.user, rg));
+  }
+  return worst > tol ? 'bad' : 'good';
+}

@@ -9,9 +9,10 @@ import { COLORS, colorName } from '@/data/demo/colors';
 import { LOOK_NAMES, styleByKey, styleName } from '@/data/demo/styles';
 import { catalog, resolveOutfit, wardrobeToProduct } from '@/services/catalog';
 import { parseText, type TextHints } from './textQuery';
+import { fitVerdict } from '@/features/sizing/recommend';
 
 export interface EngineCtx { profile: Profile; wardrobe: WardrobeItem[]; referents: Referent[] }
-export interface Cand { p: Product; color: ColorKey; own: boolean }
+export interface Cand { p: Product; color: ColorKey; own: boolean; fitPen?: number }
 export interface GenResult { outfits: Outfit[]; notes: string[]; hints: TextHints; effective: GenRequest }
 
 const SEASON_WARMTH: Record<Season, number> = { verano: 1.2, primavera: 2.2, otono: 3.2, invierno: 4.4 };
@@ -97,7 +98,7 @@ function styleFit(p: Product, style: StyleKey, env: Env): number {
 function scorePiece(c: Cand, style: StyleKey, env: Env): number {
   const { p } = c;
   const { eff, hints } = env;
-  let s = styleFit(p, style, env) * (c.own ? 0.75 : 1) + (c.own ? 0.3 : 0);
+  let s = styleFit(p, style, env) * (c.own ? 0.75 : 1) + (c.own ? 0.3 : 0) - (c.fitPen ?? 0);
   if (p.styles.some((x) => env.refStyles.includes(x))) s += 0.12;
   if (eff.favColors.includes(c.color)) s += 0.22;
   if (eff.likeTypes.includes(p.type)) s += 0.45;
@@ -128,9 +129,12 @@ function chooseColor(p: Product, eff: GenRequest, rnd: () => number): ColorKey |
   return rnd() < 0.72 ? allowed[0] : allowed[Math.floor(rnd() * allowed.length)];
 }
 
-function pool(env: Env, ctx: EngineCtx, rnd: () => number): Cand[] {
+const SIZED: Category[] = ['top', 'layer', 'bottom', 'shoes'];
+/** Prendas que no tienen tu talla (según su tabla) se quedan fuera; si una categoría se queda casi vacía, vuelven con penalización. */
+function pool(env: Env, ctx: EngineCtx, rnd: () => number, stats?: { dropped: number }): Cand[] {
   const { eff } = env;
   const out: Cand[] = [];
+  const bad: Cand[] = [];
   if (eff.source !== 'wardrobe') {
     for (const p of catalog.list()) {
       if (p.availability === 'agotado') continue;
@@ -141,8 +145,15 @@ function pool(env: Env, ctx: EngineCtx, rnd: () => number): Cand[] {
       if (ctx.profile.pattern === 'masculino' && (p.type === 'skirt' || p.traits?.cropped) && !eff.likeTypes.includes(p.type)) continue;
       const color = chooseColor(p, eff, rnd);
       if (!color) continue;
-      out.push({ p, color, own: false });
+      const v = SIZED.includes(p.category) ? fitVerdict(p, ctx.profile.measures, ctx.profile.fitPreference) : 'good';
+      if (v === 'bad') { bad.push({ p, color, own: false, fitPen: 1.2 }); continue; }
+      out.push({ p, color, own: false, fitPen: v === 'unknown' ? 0.45 : 0 });
     }
+    // Si alguna categoría se queda con menos de 3 opciones, recuperamos las que no encajan (penalizadas).
+    for (const cat of SIZED) {
+      if (out.filter((c) => c.p.category === cat).length < 3) out.push(...bad.filter((c) => c.p.category === cat));
+    }
+    if (stats) stats.dropped = bad.filter((b) => !out.includes(b)).length;
   }
   if (eff.source !== 'catalog') {
     for (const item of ctx.wardrobe) {
@@ -413,7 +424,9 @@ export function generateOutfits(req: GenRequest, ctx: EngineCtx): GenResult {
     budget: eff.budget,
     spread: 0.34,
   };
-  const cands = pool(env, ctx, rnd);
+  const poolStats = { dropped: 0 };
+  const cands = pool(env, ctx, rnd, poolStats);
+  if (poolStats.dropped > 0) notes.push(`Solo usamos prendas que te valen según tus medidas: hemos dejado fuera ${poolStats.dropped} que no tienen tu talla.`);
   const locked = (eff.lockRefs ?? []).flatMap((ref) => {
     const c = cands.find((x) => x.p.id === ref);
     return c ? [c] : [];
