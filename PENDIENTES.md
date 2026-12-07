@@ -21,3 +21,7 @@
 - 6IXT4OUR (Spicy Jaime): tienda con contraseña (Black Friday); tallas hasta 2XL. Revisar guía cuando abra.
 - ScrapWorld (ByCalitos): web cerrada. ScrapWorld x Clarks Wallabee en Footdistrict (117 €, tallas 40,5–46): falta leer color y ficha.
 - Peseta Studio (NotDumas): gafas de sol (talla única); su web no se pudo leer.
+
+## Precios tras el Black Friday (7 dic 2026)
+- Sin poder confirmar el precio actual (la web no dejaba abrir la ficha): j05 chaqueta acolchada (45 €), j20 plumífero largo (83,99 €), j21 softshell (48,99 €). Puede que hayan vuelto a su precio normal (89,99 / 119,99 / 69,99 €).
+- adidas y Nike: tallas por prenda sin leer; la tabla oficial da 3XL (Nike XXL arriba por pecho).
