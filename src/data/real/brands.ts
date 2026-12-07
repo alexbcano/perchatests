@@ -174,6 +174,15 @@ REAL_CHARTS.push(
   },
 );
 
+// adidas calzado (7 dic 2026): guía oficial, largo del pie en cm por talla europea.
+const ADIDAS_SHOES = 'https://www.adidas.es/on/demandware.store/Sites-adidas-ES-Site/es_ES/Page-Include?cid=size-chart-size-shoes';
+REAL_CHARTS.push({
+  brandId: 'adidas', group: 'shoes', title: 'adidas · calzado (EU)', sourceUrl: ADIDAS_SHOES, derived: true,
+  rows: ([['40', 25.0, 25.5], ['40 2/3', 25.5, 25.75], ['41 1/3', 25.75, 26], ['42', 26, 26.5], ['42 2/3', 26.5, 27], ['43 1/3', 27, 27.5], ['44', 27.5, 28], ['44 2/3', 28, 28.5], ['45 1/3', 28.5, 28.75]] as [string, number, number][])
+    .map(([size, lo, hi]) => ({ size, foot: [lo, hi] as [number, number] })),
+  note: 'adidas da un largo de pie por talla (EU 44 = 28 cm, 43 1/3 = 27,5 cm…). Cada talla cubre desde la anterior hasta la suya. Usa tercios de talla.',
+});
+
 // Nike (21 nov 2026): guía oficial en pulgadas; 1 pulgada = 2,54 cm.
 const NIKE_TOPS = 'https://www.nike.com/my/size-fit/mens-tops-alpha';
 const NIKE_UNISEX = 'https://www.nike.com/es/size-fit/ropa-unisex-tallas-por-letras-basadas-en-hombre';
