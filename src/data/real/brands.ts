@@ -21,6 +21,7 @@ export const REAL_BRANDS: Brand[] = [
   { id: 'nike', name: 'Nike', demo: false, blurb: 'Sudaderas y pantalones Club, de XS a 3XL (algunos modelos, 4XL).', sizingNote: 'Guía oficial de Nike en pulgadas, pasada a cm. Mira en la ficha qué tallas quedan.', store: 'nike.com', url: 'https://www.nike.com/es/w/hombre-club-fleece-ropa-6ymx6za5r7sznik1', markets: ['ES', 'UE'] },
   { id: 'kiabi', name: 'Kiabi', demo: false, blurb: 'Tallas grandes de hombre hasta 7XL y 72, a buen precio.', sizingNote: 'Guía oficial de tallas grandes (3XL–7XL y 54–72). Mira en la ficha si queda tu talla.', store: 'kiabi.es', url: 'https://www.kiabi.es/v/tallas-grandes-hombre', markets: ['ES'] },
   { id: 'cya', name: 'C&A', demo: false, blurb: 'Básicos de tallas grandes muy baratos: camisetas, chinos, sudaderas y chaquetas.', sizingNote: 'Tabla oficial de C&A (iguales en todos sus países). Tu talla es la 3XL arriba y la W50 en pantalón; mira en la ficha si queda.', store: 'c-and-a.com', url: 'https://www.c-and-a.com/es/es/shop/hombre-tallas-grandes', markets: ['ES', 'UE'] },
+  { id: 'jp1880', name: 'JP1880', demo: false, blurb: 'Marca alemana solo de tallas grandes (hasta 8XL): jerséis, chinos, pantalón de vestir y abrigos para diario y trabajo.', sizingNote: 'Tabla de su asesor de tallas: arriba 3XL o 4XL (pecho 126–133 / 134–141), pantalón 4XL (cintura 126–135). Se compra en zalando.es; mira allí si queda tu talla.', store: 'zalando.es', url: 'https://www.zalando.es/ropa-de-punto-para-hombre/jp1880', markets: ['ES', 'UE'] },
   { id: 'dutti', name: 'Massimo Dutti', demo: false, blurb: 'Sastrería y clásicos.', sizingNote: 'No hemos podido leer su guía de tallas: consúltala en la ficha del producto.', store: 'massimodutti.com', markets: ['ES', 'UE'] },
 ];
 
@@ -190,6 +191,23 @@ REAL_CHARTS.push(
     rows: [['W46', 119], ['W48', 124], ['W50', 129], ['W52', 134], ['W54', 139]]
       .map(([size, w]) => ({ size: String(size), waist: [Number(w) - 2.5, Number(w) + 2.5] as [number, number] })),
     note: 'C&A da una cintura por talla de vaquero (W50 = 129 cm, W52 = 134 cm). El rango es el punto medio entre tallas. Largo: L30 = 77 cm, L32 = 82 cm de pierna. Los chándal van por letra: 3XL = cintura 125–131 cm. Si la ficha usa tallas en número: 64 = cintura 125 cm, 66 = 131 cm.',
+  },
+);
+
+// JP1880 (10 dic 2026): tabla de su asesor de tallas («Größenberater»), publicada por la tienda RennerXXL (revisada el 17 nov 2026).
+const JP_GUIDE = 'https://www.outdoor-renner.de/blog/jp1880-erfahrungen-herrenmode-in-grossen-groessen-aus-dem-hause-ulla-popken.html';
+REAL_CHARTS.push(
+  {
+    brandId: 'jp1880', group: 'tops', title: 'JP1880 · partes de arriba y abrigos', sourceUrl: JP_GUIDE, derived: true,
+    rows: [['XXL', 118, 125], ['3XL', 126, 133], ['4XL', 134, 141], ['5XL', 142, 149], ['6XL', 150, 157], ['7XL', 158, 165], ['8XL', 166, 173]]
+      .map(([size, lo, hi]) => ({ size: String(size), chest: [Number(lo), Number(hi)] as [number, number] })),
+    note: 'Pecho por talla según el asesor de tallas de JP1880 (3XL = 126–133, 4XL = 134–141 cm). La tienda que la publica avisa de que son medidas aproximadas.',
+  },
+  {
+    brandId: 'jp1880', group: 'bottoms', title: 'JP1880 · pantalones (tallas de letra)', sourceUrl: JP_GUIDE, derived: true,
+    rows: [['3XL', 116, 125], ['4XL', 126, 135], ['5XL', 136, 145], ['6XL', 146, 155]]
+      .map(([size, lo, hi]) => ({ size: String(size), waist: [Number(lo), Number(hi)] as [number, number] })),
+    note: 'Cintura de pantalón por talla de letra (4XL = 126–135 cm). Algunos pantalones van en números (52–72): mira la guía de la ficha.',
   },
 );
 

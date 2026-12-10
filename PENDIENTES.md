@@ -14,12 +14,15 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] Sobrecamisa marrón de Jack & Jones: el enlace es de la web de Francia; buscar la ficha española.
 
 ## Fotos y colores
+- [ ] JP1880: las 19 prendas van con ilustración; añadir fotos.
 - [ ] C&A: las 16 prendas van con ilustración; añadir sus fotos.
 - [ ] Fotos de Scuffers: su web no dejó leerlas.
 - [ ] Kiabi: su web no deja leer fotos; las 3 prendas van con ilustración.
 - [ ] UNIQLO: colores exactos de las prendas y comprobar las ~17 fotos sacadas por patrón.
 
 ## Marcas por añadir
+- [ ] El Corte Inglés tallas grandes (Dustin, Emidio Tucci): mucha ropa de diario y trabajo, pero su web no deja leer precios ni tallas. Con capturas de las fichas se puede añadir.
+- [ ] Pier One (Zalando): jerséis y camisas baratos en 4XL–5XL, pero no se ha encontrado su tabla de tallas.
 - [ ] Eme Studios: su web no se deja leer; añadir prendas con los enlaces que pase Alex.
 - [ ] 6IXT4OUR (Spicy Jaime): tienda cerrada con contraseña; tallas hasta 2XL. Revisar su guía cuando abra.
 - [ ] Peseta Studio (NotDumas): gafas de sol de talla única; su web no se pudo leer.
@@ -28,6 +31,7 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] Más adelante, si quieres: que una IA de verdad dé la opinión del outfit (ahora la dan reglas de estilismo dentro de la app).
 
 ## Hecho recientemente
+- [x] **JP1880** (tallas grandes, en zalando.es): 19 prendas de invierno para diario y trabajo: jerséis, cárdigan, chaqueta de punto, chinos, pantalón de vestir y de traje, chaleco de tweed, chaquetas y abrigos.
 - [x] Más variedad: la app recuerda lo que te ha enseñado hace poco y no repite siempre las mismas prendas; dentro de una tanda, una prenda sale como mucho en dos looks.
 - [x] **C&A tallas grandes**: 16 prendas (camisetas desde 7,99 €, chinos, sudaderas, sobrecamisa, chaquetas) con su tabla oficial: 3XL arriba, W50 abajo.
 - [x] Quitado ScrapWorld de la lista.

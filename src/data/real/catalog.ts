@@ -25,6 +25,9 @@ const NEW = '2026-11-21';
 const DIC = '2026-12-07';
 const CYA = 'https://www.c-and-a.com/es/es/shop/';
 const CYA_SEEN = '2026-12-01';
+const ZAL = 'https://www.zalando.es/';
+const JP_SEEN = '2026-12-10';
+const JP_SEEN_OCT = '2026-10-18';
 const SC = (slug: string) => `https://scuffers.com/products/${slug}`;
 const SCZ = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 // Medidas de la prenda en plano que publica Scuffers (iguales en estos tres modelos, leídas en cada ficha).
@@ -220,6 +223,26 @@ export const REAL_CATALOG: Product[] = [
   r('ca14', 'Chinos tapered fit', 'cya', 'chino', 'beige', [], 22.99, 'slim', 'smart casual minimal oldmoney', 'PVOI', [3, 1, 2], CYA + 'chinos-tapered-fit-2261978/5', { names: ['Beis', 'Marrón claro'], seen: CYA_SEEN }),
   r('ca15', 'Pantalón straight fit', 'cya', 'straight', 'beige', [], 17.99, 'regular', 'casual minimal street smart', 'PVOI', [2, 1, 2], CYA + 'pantalon-straight-fit-2264381/3', { names: ['Beis'], seen: CYA_SEEN }),
   r('ca16', 'Pantalón de deporte', 'cya', 'jogger', 'negro', [], 25.99, 'regular', 'sporty casual street', 'POI', [1, 1, 3], CYA + 'pantalon-de-deporte-2265925/1', { names: ['Negro', 'Azul oscuro'], seen: CYA_SEEN }),
+  // JP1880 (tallas grandes, se vende en zalando.es). Precios leídos el 10 dic 2026 (chaquetas: copia de la web del 18 oct). Sin fotos: ilustración.
+  r('jp01', 'Jersey de punto con media cremallera y cuello alto', 'jp1880', 'knit', 'marino', [], 69.99, 'regular', 'smart business casual minimal oldmoney', 'OI', [3, 2, 4], ZAL + 'jp1880-knitted-half-zip-jumper-collar-with-zip-badge-on-sleeve-up-to-7xl-jersey-de-punto-midnight-blue-jp322q06k-k11.html', { names: ['Azul noche', 'Ciruela', 'Marrón moca'], seen: JP_SEEN }),
+  r('jp02', 'Jersey de punto cuello redondo', 'jp1880', 'knit', 'marino', [], 49.99, 'regular', 'casual minimal smart business quiet', 'OI', [3, 1, 3], ZAL + 'jp1880-jersey-de-punto-dunkel-marine-jp322q01j-k13.html', { names: ['Azul marino', 'Negro', 'Gris jaspeado'], seen: JP_SEEN }),
+  r('jp03', 'Jersey troyer con cremallera', 'jp1880', 'knit', 'gris', [], 59.99, 'regular', 'smart casual business oldmoney', 'OI', [3, 2, 4], ZAL + 'jp1880-grosse-groessen-bis-7xl-troyer-aus-jersey-de-punto-grau-melange-jp322q02f-c11.html', { names: ['Gris jaspeado', 'Petróleo', 'Azul marino', 'Negro'], seen: JP_SEEN }),
+  r('jp04', 'Jersey de cuello vuelto', 'jp1880', 'turtleneck', 'gris', [], 59.99, 'regular', 'smart minimal business quiet formal', 'OI', [4, 1, 4], ZAL + 'jp1880-jersey-de-punto-gris-chine-jp322q035-c11.html', { names: ['Gris'], seen: JP_SEEN }),
+  r('jp05', 'Cárdigan de punto con cuello chal', 'jp1880', 'cardigan', 'marron', [], 63.99, 'regular', 'smart oldmoney casual vintage business', 'OI', [3, 2, 4], ZAL + 'jp1880-cardigan-textured-knit-shawl-collar-up-to-7xl-chaqueta-de-punto-copper-brown-jp322q06p-o11.html', { names: ['Marrón cobre'], seen: JP_SEEN }),
+  r('jp06', 'Chaqueta de punto Milano con solapas', 'jp1880', 'blazer', 'crudo', [], 71.99, 'regular', 'smart business oldmoney quiet', 'POI', [4, 2, 3], ZAL + 'jp1880-chaqueta-de-punto-off-white-jp322q06g-a11.html', { names: ['Blanco roto'], seen: JP_SEEN }),
+  r('jp07', 'Jersey de cuello alto con manga raglán', 'jp1880', 'knit', 'camel', [], 69.99, 'regular', 'casual smart minimal oldmoney', 'OI', [3, 2, 4], ZAL + 'jp1880-jumper-stand-up-collar-long-raglan-sleeves-up-to-7xl-jersey-de-punto-hazelnut-jp322q06n-o11.html', { names: ['Avellana'], seen: JP_SEEN }),
+  r('jp08', 'Chinos Flexnamic corte recto', 'jp1880', 'chino', 'marino', [], 59.99, 'regular', 'smart casual business minimal', 'PVOI', [3, 1, 2], ZAL + 'jp1880-pantalones-navy-blue-jp322e08o-k11.html', { names: ['Azul marino'], seen: JP_SEEN }),
+  r('jp09', 'Pantalón chino', 'jp1880', 'chino', 'oliva', [], 55.99, 'regular', 'casual smart vintage minimal', 'PVOI', [3, 2, 2], ZAL + 'jp1880-pantalones-chinos-dunkel-oliv-jp322e03h-n11.html', { names: ['Oliva oscuro', 'Arena'], seen: JP_SEEN }),
+  r('jp10', 'Pantalón chino', 'jp1880', 'chino', 'beige', [], 55.99, 'regular', 'smart casual oldmoney business', 'PVOI', [3, 1, 2], ZAL + 'jp1880-pantalones-chinos-sand-jp322e03h-b11.html', { names: ['Arena', 'Oliva oscuro'], seen: JP_SEEN }),
+  r('jp11', 'Pantalón de vestir Business Flexnamic', 'jp1880', 'tailored', 'carbon', [], 69.99, 'regular', 'business smart formal minimal quiet', 'PVOI', [4, 1, 2], ZAL + 'jp1880-business-flexnamic-baukasten-new-york-pantalones-chinos-charcoal-gray-jp322e06j-c11.html', { names: ['Gris marengo'], seen: JP_SEEN }),
+  r('jp12', 'Pantalón de pinzas', 'jp1880', 'tailored', 'marron', [], 59.99, 'relaxed', 'smart oldmoney vintage business', 'OI', [4, 2, 2], ZAL + 'jp1880-pleated-trousers-large-back-pockets-up-to-size-72-pantalones-mocca-jp322e094-o11.html', { names: ['Moca'], seen: JP_SEEN }),
+  r('jp13', 'Pantalón de traje', 'jp1880', 'tailored', 'marino', [], 76.99, 'regular', 'formal business smart quiet', 'PVOI', [5, 1, 2], ZAL + 'jp1880-pantalones-navy-blue-jp322a01f-k11.html', { names: ['Azul marino'], seen: JP_SEEN }),
+  r('jp14', 'Henley de manga larga', 'jp1880', 'longsleeve', 'beige', [], 29.99, 'regular', 'casual minimal vintage quiet', 'POI', [2, 1, 2], ZAL + 'jp1880-basic-camiseta-de-manga-larga-sand-jp322o078-b11.html', { names: ['Arena'], seen: JP_SEEN }),
+  r('jp15', 'Chaqueta impermeable de vestir', 'jp1880', 'shell', 'negro', [], 149.99, 'regular', 'business smart minimal tech', 'POI', [3, 1, 3], ZAL + 'jp1880-impermeable-black-jp322t0er-q11.html', { names: ['Negro'], seen: JP_SEEN_OCT }),
+  r('jp16', 'Chaqueta acolchada con cuello de pana', 'jp1880', 'puffer', 'marino', [], 119.99, 'regular', 'smart casual oldmoney', 'OI', [3, 2, 3], ZAL + 'jp1880-chaqueta-de-entretiempo-navy-blue-jp322t0bq-k11.html', { names: ['Azul marino', 'Marrón'], seen: JP_SEEN_OCT }),
+  r('jp17', 'Chaleco de tweed de espiga', 'jp1880', 'gilet', 'camel', [], 69.99, 'regular', 'oldmoney smart business vintage', 'OI', [4, 2, 3], ZAL + 'jp1880-chaleco-light-brown-jp322t0dl-o11.html', { names: ['Marrón claro'], seen: JP_SEEN_OCT }),
+  r('jp18', 'Parka de invierno', 'jp1880', 'coat', 'marino', [], 169.99, 'regular', 'casual smart minimal', 'I', [2, 1, 5], ZAL + 'jp1880-parka-navy-blue-jp322t0db-k11.html', { names: ['Azul marino'], seen: JP_SEEN }),
+  r('jp19', 'Abrigo de invierno', 'jp1880', 'coat', 'beige', [], 219.0, 'regular', 'smart oldmoney business minimal', 'I', [4, 2, 5], ZAL + 'jp1880-abrigo-de-invierno-beige-jp322t0f5-b11.html', { names: ['Beige'], seen: JP_SEEN }),
   // Kiabi: su web no deja leer las fotos; se ven con ilustración.
   r('b01', 'Plumífero ligero de manga larga', 'kiabi', 'puffer', 'negro', [], 35, 'regular', 'casual minimal sporty', 'OI', [1, 1, 4], 'https://www.kiabi.es/plumifero-ligero-de-manga-larga-negro_P1332663C1332665', { names: ['Negro'], seen: NEW }),
   r('b02', 'Chaleco acolchado ligero sin mangas', 'kiabi', 'gilet', 'beige', [], 30, 'regular', 'casual gorp minimal', 'PO', [1, 2, 3], 'https://www.kiabi.es/chaleco-acolchado-ligero-sin-mangas-beige_P1332664C1332669', { names: ['Beige'], seen: NEW }),
