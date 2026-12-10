@@ -20,6 +20,7 @@ export const REAL_BRANDS: Brand[] = [
   { id: 'adidas', name: 'adidas', demo: false, blurb: 'Sudaderas y chándal; ropa hasta 3XL (algunas hasta 4XL).', sizingNote: 'Guía oficial de adidas.es. Mira en la ficha si queda tu talla.', store: 'adidas.es', url: 'https://www.adidas.es/hombre-ropa', markets: ['ES', 'UE'] },
   { id: 'nike', name: 'Nike', demo: false, blurb: 'Sudaderas y pantalones Club, de XS a 3XL (algunos modelos, 4XL).', sizingNote: 'Guía oficial de Nike en pulgadas, pasada a cm. Mira en la ficha qué tallas quedan.', store: 'nike.com', url: 'https://www.nike.com/es/w/hombre-club-fleece-ropa-6ymx6za5r7sznik1', markets: ['ES', 'UE'] },
   { id: 'kiabi', name: 'Kiabi', demo: false, blurb: 'Tallas grandes de hombre hasta 7XL y 72, a buen precio.', sizingNote: 'Guía oficial de tallas grandes (3XL–7XL y 54–72). Mira en la ficha si queda tu talla.', store: 'kiabi.es', url: 'https://www.kiabi.es/v/tallas-grandes-hombre', markets: ['ES'] },
+  { id: 'cya', name: 'C&A', demo: false, blurb: 'Básicos de tallas grandes muy baratos: camisetas, chinos, sudaderas y chaquetas.', sizingNote: 'Tabla oficial de C&A (iguales en todos sus países). Tu talla es la 3XL arriba y la W50 en pantalón; mira en la ficha si queda.', store: 'c-and-a.com', url: 'https://www.c-and-a.com/es/es/shop/hombre-tallas-grandes', markets: ['ES', 'UE'] },
   { id: 'dutti', name: 'Massimo Dutti', demo: false, blurb: 'Sastrería y clásicos.', sizingNote: 'No hemos podido leer su guía de tallas: consúltala en la ficha del producto.', store: 'massimodutti.com', markets: ['ES', 'UE'] },
 ];
 
@@ -171,6 +172,24 @@ REAL_CHARTS.push(
     rows: [['54', 118, 128], ['58', 122, 132], ['60', 126, 136], ['62', 130, 140], ['64', 134, 144], ['66', 138, 148], ['68', 142, 152], ['70', 146, 156], ['72', 150, 160]]
       .map(([size, w, h]) => ({ size: String(size), waist: [Number(w) - 2, Number(w) + 2] as [number, number], hip: [Number(h) - 2, Number(h) + 2] as [number, number] })),
     note: 'Kiabi da un valor de cintura y cadera por talla (62 = cintura 130, cadera 140 cm). El rango es ±2 cm.',
+  },
+);
+
+// C&A (10 dic 2026): la guía de c-and-a.com no se deja leer (la tabla se carga después), así que se ha leído
+// en una copia de la tabla oficial de su web polaca publicada en quicksize.fr (26 oct 2026). C&A usa las mismas tallas en todos sus países.
+const CYA_GUIDE = 'https://www.c-and-a.com/pl/pl/shop/service/produkty-dostepnosc/tabela-rozmiarow';
+REAL_CHARTS.push(
+  {
+    brandId: 'cya', group: 'tops', title: 'C&A · hombre · partes de arriba (tallas de letra)', sourceUrl: CYA_GUIDE,
+    rows: [['XL', 114, 118, 102, 107], ['XXL', 123, 128, 113, 119], ['3XL', 133, 138, 125, 131], ['4XL', 143, 148, 137, 143], ['5XL', 153, 158, 149, 155], ['6XL', 163, 168, 161, 167]]
+      .map(([size, c1, c2, w1, w2]) => ({ size: String(size), chest: [Number(c1), Number(c2)] as [number, number], waist: [Number(w1), Number(w2)] as [number, number] })),
+    note: 'Tabla oficial de C&A: pecho y cintura del cuerpo por talla de letra (3XL = pecho 133–138, cintura 125–131 cm). Leída en la copia de quicksize.fr porque la web de C&A no muestra la tabla sin navegador.',
+  },
+  {
+    brandId: 'cya', group: 'bottoms', title: 'C&A · hombre · pantalones y vaqueros (W)', sourceUrl: CYA_GUIDE, derived: true,
+    rows: [['W46', 119], ['W48', 124], ['W50', 129], ['W52', 134], ['W54', 139]]
+      .map(([size, w]) => ({ size: String(size), waist: [Number(w) - 2.5, Number(w) + 2.5] as [number, number] })),
+    note: 'C&A da una cintura por talla de vaquero (W50 = 129 cm, W52 = 134 cm). El rango es el punto medio entre tallas. Largo: L30 = 77 cm, L32 = 82 cm de pierna. Los chándal van por letra: 3XL = cintura 125–131 cm. Si la ficha usa tallas en número: 64 = cintura 125 cm, 66 = 131 cm.',
   },
 );
 

@@ -23,6 +23,8 @@ const JJ = (path: string) => `https://www.jackjones.com/${path}`;
 const JJIMG = (id: string, v: string, file: string, ext = 'jpg') => `https://images.jackjones.com/${id}/${v}/003/${file}.${ext}?format=auto&width=700&quality=90`;
 const NEW = '2026-11-21';
 const DIC = '2026-12-07';
+const CYA = 'https://www.c-and-a.com/es/es/shop/';
+const CYA_SEEN = '2026-12-01';
 const SC = (slug: string) => `https://scuffers.com/products/${slug}`;
 const SCZ = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 // Medidas de la prenda en plano que publica Scuffers (iguales en estos tres modelos, leídas en cada ficha).
@@ -200,6 +202,24 @@ export const REAL_CATALOG: Product[] = [
   r('j06', 'Plus Size Chino wide leg', 'jackjones', 'wide', 'gris', [], 27.99, 'relaxed', 'casual street skater minimal', 'PVOI', [2, 1, 2], JJ('es-es/product/12273816_2075/5-bolsillos-corte-wide-leg-plus'), { img: JJIMG('12273816', '4710024', 'jackjones-jpstalexjjoriginal017pls-grey'), names: ['Gris (Iron Gate)'], seen: NEW }),
   r('j07', 'Plus Size Sobrecamisa de sarga', 'jackjones', 'overshirt', 'marron', [], 41.99, 'regular', 'casual vintage smart', 'POI', [2, 2, 3], JJ('en-fr/product/12263999_252/relaxed-fit-shirt-collar-plus-shirt'), { img: JJIMG('12263999', '4773631', 'jackjones-jorbradleyollieovershirtlsnoospls-brown'), names: ['Marrón (Monks Robe)'], seen: NEW }),
   r('a01', 'Sudadera cuello redondo Trefoil Essentials', 'adidas', 'sweatshirt', 'gris', [], 38.5, 'regular', 'casual sporty street', 'POI', [1, 2, 4], 'https://www.adidas.es/sudadera-cuello-redondo-trefoil-essentials/JY6140.html', { img: 'https://assets.adidas.com/images/c_fill,g_auto,w_1200,h_630,f_auto,q_auto/w_500,f_auto,q_auto/b7492e59d7ab490e8e93f4e9dacde842_9366/Sudadera_cuello_redondo_Trefoil_Essentials_Gris_JY6140_21_model.jpg', names: ['Gris jaspeado'], seen: NEW }),
+  // C&A tallas grandes (precios leídos el 1 dic 2026 en su listado de tallas grandes). Sin fotos: se ven con ilustración.
+  // Las tallas no salen en el listado: se usa su tabla (3XL arriba, W50 abajo).
+  r('ca01', 'Camiseta regular fit', 'cya', 'tee', 'negro', [], 7.99, 'regular', 'casual minimal street sporty', 'PVO', [1, 1, 1], CYA + 'camiseta-regular-fit-2263062/4', { names: ['Negro', 'Azul oscuro', 'Azul'], seen: CYA_SEEN }),
+  r('ca02', 'Camiseta relaxed fit de canalé', 'cya', 'tee', 'blanco', [], 7.99, 'relaxed', 'casual minimal street quiet', 'PVO', [1, 1, 1], CYA + 'camiseta-relaxed-fit-de-canale-2265747/2', { names: ['Blanco'], seen: CYA_SEEN }),
+  r('ca03', 'Camiseta relaxed fit con textura', 'cya', 'tee', 'crudo', [], 8.99, 'relaxed', 'casual minimal quiet vintage', 'PVO', [2, 1, 1], CYA + 'camiseta-relaxed-fit-con-textura-2261884/3', { names: ['Blanco roto'], seen: CYA_SEEN }),
+  r('ca04', 'Camisa regular fit button down', 'cya', 'shirt', 'negro', [], 19.99, 'regular', 'smart minimal casual business', 'PVOI', [3, 1, 2], CYA + 'camisa-regular-fit-button-down-2271209/1', { names: ['Negro'], seen: CYA_SEEN }),
+  r('ca05', 'Sobrecamisa relaxed fit cuello Kent', 'cya', 'overshirt', 'negro', [], 29.99, 'relaxed', 'casual street minimal vintage', 'POI', [2, 2, 3], CYA + 'sobrecamisa-relaxed-fit-kent-2271213/1', { names: ['Negro', 'Topo'], seen: CYA_SEEN }),
+  r('ca06', 'Jersey de rayas', 'cya', 'knit', 'burdeos', [], 29.99, 'regular', 'casual vintage oldmoney', 'OI', [2, 3, 3], CYA + 'jersey-de-rayas-2265744/2', { names: ['Burdeos / negro', 'Blanco / beis'], seen: CYA_SEEN, traits: { pattern: 'stripes', second: 'negro' } }),
+  r('ca07', 'Sudadera con textura', 'cya', 'sweatshirt', 'azul', [], 25.99, 'regular', 'casual sporty street minimal', 'POI', [1, 2, 3], CYA + 'sudadera-con-textura-2271315/3', { names: ['Azul', 'Beis'], seen: CYA_SEEN }),
+  r('ca08', 'Sudadera con cremallera y capucha', 'cya', 'hoodie', 'marron', [], 25.99, 'regular', 'casual street sporty', 'POI', [1, 2, 3], CYA + 'sudadera-con-cremallera-y-capucha-2261868/1', { names: ['Marrón', 'Verde'], seen: CYA_SEEN }),
+  r('ca09', 'Sudadera con cremallera y capucha (nueva)', 'cya', 'hoodie', 'marino', [], 25.99, 'regular', 'casual sporty street minimal', 'POI', [1, 1, 3], CYA + 'sudadera-con-cremallera-y-capucha-2263576/1', { names: ['Azul oscuro', 'Gris oscuro'], seen: CYA_SEEN }),
+  r('ca10', 'Chaqueta con capucha hidrófuga', 'cya', 'shell', 'negro', [], 49.99, 'regular', 'casual gorp sporty minimal tech', 'PO', [1, 1, 3], CYA + 'chaqueta-con-capucha-hidrofuga-2262054/1', { names: ['Negro'], seen: CYA_SEEN }),
+  r('ca11', 'Cazadora con forro hidrófuga', 'cya', 'bomber', 'negro', [], 69.99, 'regular', 'casual minimal street smart', 'OI', [2, 1, 4], CYA + 'cazadora-con-forro-hidrofuga-2262057/3', { names: ['Negro'], seen: CYA_SEEN }),
+  r('ca12', 'Chinos regular fit', 'cya', 'chino', 'marino', [], 29.99, 'regular', 'smart casual minimal business oldmoney', 'PVOI', [3, 1, 2], CYA + 'chinos-regular-fit-2264380/2', { names: ['Azul oscuro', 'Marrón'], seen: CYA_SEEN }),
+  r('ca13', 'Chinos de pana regular fit', 'cya', 'chino', 'bosque', [], 39.99, 'regular', 'vintage casual smart oldmoney', 'OI', [3, 2, 3], CYA + 'chinos-de-pana-regular-fit-2264382/1', { names: ['Verde oscuro', 'Marrón claro'], seen: CYA_SEEN }),
+  r('ca14', 'Chinos tapered fit', 'cya', 'chino', 'beige', [], 22.99, 'slim', 'smart casual minimal oldmoney', 'PVOI', [3, 1, 2], CYA + 'chinos-tapered-fit-2261978/5', { names: ['Beis', 'Marrón claro'], seen: CYA_SEEN }),
+  r('ca15', 'Pantalón straight fit', 'cya', 'straight', 'beige', [], 17.99, 'regular', 'casual minimal street smart', 'PVOI', [2, 1, 2], CYA + 'pantalon-straight-fit-2264381/3', { names: ['Beis'], seen: CYA_SEEN }),
+  r('ca16', 'Pantalón de deporte', 'cya', 'jogger', 'negro', [], 25.99, 'regular', 'sporty casual street', 'POI', [1, 1, 3], CYA + 'pantalon-de-deporte-2265925/1', { names: ['Negro', 'Azul oscuro'], seen: CYA_SEEN }),
   // Kiabi: su web no deja leer las fotos; se ven con ilustración.
   r('b01', 'Plumífero ligero de manga larga', 'kiabi', 'puffer', 'negro', [], 35, 'regular', 'casual minimal sporty', 'OI', [1, 1, 4], 'https://www.kiabi.es/plumifero-ligero-de-manga-larga-negro_P1332663C1332665', { names: ['Negro'], seen: NEW }),
   r('b02', 'Chaleco acolchado ligero sin mangas', 'kiabi', 'gilet', 'beige', [], 30, 'regular', 'casual gorp minimal', 'PO', [1, 2, 3], 'https://www.kiabi.es/chaleco-acolchado-ligero-sin-mangas-beige_P1332664C1332669', { names: ['Beige'], seen: NEW }),
