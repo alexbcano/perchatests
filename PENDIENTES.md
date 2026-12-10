@@ -26,9 +26,9 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] ScrapWorld (ByCalitos): web cerrada. Las ScrapWorld x Clarks Wallabee están en Footdistrict (117 €, tallas 40,5–46); falta leer el color y la ficha.
 - [ ] Peseta Studio (NotDumas): gafas de sol de talla única; su web no se pudo leer.
 
-## Ideas para la app
-- [ ] Looks según el tiempo que hace.
-- [ ] Diario de outfits.
+## Ideas para la app (por prioridad)
+1. [ ] **Opinión de tu outfit:** montas tú un outfit (con prendas de tu armario o del catálogo) y una IA te da su opinión: qué funciona, qué no, y qué cambiarías para mejorarlo.
+2. [ ] **Outfits alrededor de una prenda:** eliges una prenda que quieres usar sí o sí y la app te diseña outfits para ella, con ropa que ya tienes o ropa que puedes comprar en tu talla.
 
 ## Hecho recientemente
 - [x] Chino ancho de Jack & Jones: ahora enlaza a la web española.
