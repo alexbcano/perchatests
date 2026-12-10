@@ -41,9 +41,8 @@ function Generate() {
   const notes = useApp((s) => s.resultNotes);
   const hints = useApp((s) => s.resultHints);
   const lastRequest = useApp((s) => s.lastRequest);
-  const follows = useApp((s) => s.saved.follows);
   const referents = useApp((s) => s.saved.referents);
-  const [form, setForm] = useState<GenRequest>(() => ({ ...baseRequest(prefs), ...(lastRequest ? { text: lastRequest.text, source: lastRequest.source, referentIds: lastRequest.referentIds.filter((id) => referents.some((r) => r.id === id)), count: lastRequest.count } : {}) }));
+  const [form, setForm] = useState<GenRequest>(() => ({ ...baseRequest(prefs), ...(lastRequest ? { text: lastRequest.text, source: lastRequest.source, referentIds: [], count: lastRequest.count } : {}) }));
   const [more, setMore] = useState(false);
   const [ran, setRan] = useState(results.length > 0);
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -69,8 +68,7 @@ function Generate() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const followed = referents.filter((r) => follows.includes(r.id));
-  const extraCount = form.favColors.length + form.avoidColors.length + form.likeTypes.length + form.avoidTypes.length + form.brands.length + form.referentIds.length;
+  const extraCount = form.favColors.length + form.avoidColors.length + form.likeTypes.length + form.avoidTypes.length + form.brands.length;
 
   const budgets = [100, 150, 250, 400];
   const styleSummary = form.styles.map(styleName).join(', ') || 'sin elegir';
@@ -82,13 +80,6 @@ function Generate() {
           <Field id="c-text" label="¿Qué buscas?" optional>
             <textarea id="c-text" rows={2} value={form.text} onChange={(e) => set({ text: e.target.value })} placeholder="Ej.: algo streetwear para salir, con pantalón ancho, máximo 150 €" className="w-full resize-y rounded-sm border border-line bg-surface p-3 text-sm outline-none placeholder:text-muted/70 focus:border-ink" />
           </Field>
-
-          {followed.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <span className="flex items-baseline justify-between text-[13px] font-medium">Inspírate en<button type="button" onClick={() => go('referentes')} className="text-xs font-normal text-muted underline underline-offset-4">Ver referentes</button></span>
-              <div className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 xl:mx-0 xl:flex-wrap xl:px-0 [&>*]:shrink-0 [&>*]:whitespace-nowrap">{followed.map((r) => { const on = form.referentIds.includes(r.id); return <Chip key={r.id} selected={on} onClick={() => set({ referentIds: on ? form.referentIds.filter((x) => x !== r.id) : [...form.referentIds, r.id] })}>{r.name}</Chip>; })}</div>
-            </div>
-          )}
 
           <div className="flex flex-col gap-2">
             <span className="text-[13px] font-medium">Para</span>

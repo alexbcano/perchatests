@@ -31,6 +31,7 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] Más adelante, si quieres: que una IA de verdad dé la opinión del outfit (ahora la dan reglas de estilismo dentro de la app).
 
 ## Hecho recientemente
+- [x] Quitado «Inspírate en» de Crear.
 - [x] **JP1880** (tallas grandes, en zalando.es): 19 prendas de invierno para diario y trabajo: jerséis, cárdigan, chaqueta de punto, chinos, pantalón de vestir y de traje, chaleco de tweed, chaquetas y abrigos.
 - [x] Más variedad: la app recuerda lo que te ha enseñado hace poco y no repite siempre las mismas prendas; dentro de una tanda, una prenda sale como mucho en dos looks.
 - [x] **C&A tallas grandes**: 16 prendas (camisetas desde 7,99 €, chinos, sudaderas, sobrecamisa, chaquetas) con su tabla oficial: 3XL arriba, W50 abajo.
