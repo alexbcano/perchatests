@@ -7,7 +7,7 @@ import { styleName } from '@/data/demo/styles';
 import { brandById } from '@/data/demo/brands';
 import { colorName } from '@/data/demo/colors';
 import { CATEGORY_LABEL, FIT_LABEL, occasionLabel, seasonLabel } from '@/domain/garments';
-import { euro, generateOutfits, harmony, rebuildOutfit } from '@/features/outfits/engine';
+import { euro, euroApprox, generateOutfits, harmony, rebuildOutfit } from '@/features/outfits/engine';
 import { addPiece, applySwap, buildAdvice, removePiece, type Swap } from '@/features/outfits/styling';
 import { encodeLook, lookSummary } from '@/features/outfits/share';
 import { CONFIDENCE_LABEL, recommendSize } from '@/features/sizing/recommend';
@@ -55,14 +55,14 @@ export function OutfitDetail() {
           <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-sm lg:max-w-none">
             <LookImage items={items} backdrop={outfit.backdrop} className="anim-cover h-full w-full" label={`Imagen de ${outfit.name}`} />
             <ConceptTag photos={hasPhotos} className="absolute bottom-3 left-3" />
-            {outfit.total > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euro(outfit.total)}</span>}
+            {outfit.total > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euroApprox(outfit.total)}</span>}
           </div>
         </div>
 
         <div className="min-w-0">
           <h1 className="display text-[2.5rem] leading-none sm:text-6xl">{outfit.name}</h1>
           <p className="tabular mt-3 text-sm text-muted">
-            {buyCount > 0 ? <><span className="font-medium text-ink">{euro(outfit.total)}</span> · {buyCount} {buyCount === 1 ? 'prenda por comprar' : 'prendas por comprar'}</> : 'Todo de tu armario'}
+            {buyCount > 0 ? <><span className="font-medium text-ink">{euroApprox(outfit.total)}</span> · {buyCount} {buyCount === 1 ? 'prenda por comprar' : 'prendas por comprar'}</> : 'Todo de tu armario'}
           </p>
 
           <div className="mt-5"><PiecesTab outfit={outfit} items={items} /></div>
@@ -89,7 +89,7 @@ export function OutfitDetail() {
           </div>
 
           <p className="mt-6 text-2xs leading-relaxed text-muted">
-            {real ? `Precios vistos el ${seenLabel(catalog.seenAt ?? items.find((i) => i.product.seenAt)?.product.seenAt)}; el vigente es el de cada tienda. ` : ''}
+            {real ? `El total está redondeado a 5 €. Precios de cada prenda vistos el ${seenLabel(catalog.seenAt ?? items.find((i) => i.product.seenAt)?.product.seenAt)}; el vigente es el de cada tienda. ` : ''}
             {items.some((i) => i.product.demo) ? 'Incluye productos de demostración. ' : ''}
             {hasPhotos ? 'Fotos de cada prenda tomadas de su tienda.' : 'Dibujo orientativo, no es una foto de los productos.'}
           </p>
@@ -337,9 +337,9 @@ function TryOnTab({ outfit, items }: { outfit: Outfit; items: Resolved[] }) {
       </div>
       <div className={cx('grid gap-3 rounded-sm bg-tile p-3', pinnedItems ? 'grid-cols-2' : 'grid-cols-1')}>
         {pinnedItems && (
-          <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={pinnedItems} className="h-[380px] w-full sm:h-[460px]" label="Combinación fijada" /><figcaption className="mt-1 text-xs text-muted">A. Fijada ({euro(pinned!.total)})</figcaption></figure>
+          <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={pinnedItems} className="h-[380px] w-full sm:h-[460px]" label="Combinación fijada" /><figcaption className="mt-1 text-xs text-muted">A. Fijada ({euroApprox(pinned!.total)})</figcaption></figure>
         )}
-        <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={items} className="h-[380px] w-full sm:h-[460px]" label="Combinación actual sobre tu avatar" />{pinnedItems && <figcaption className="mt-1 text-xs text-muted">B. Actual ({euro(outfit.total)})</figcaption>}</figure>
+        <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={items} className="h-[380px] w-full sm:h-[460px]" label="Combinación actual sobre tu avatar" />{pinnedItems && <figcaption className="mt-1 text-xs text-muted">B. Actual ({euroApprox(outfit.total)})</figcaption>}</figure>
       </div>
       <p className="text-xs leading-relaxed text-muted">
         Avatar dibujado a escala con {profile.isExample ? 'las medidas del perfil de ejemplo' : 'tus medidas'} ({fmtLen(dims.height, profile.units)} de altura).
@@ -522,7 +522,7 @@ function ShareSheet({ open, onClose, outfit }: { open: boolean; onClose: () => v
       URL.revokeObjectURL(url);
       g.fillStyle = '#14182b';
       g.font = '900 64px Archivo, "Helvetica Neue", Arial, sans-serif'; g.fillText(outfit.name, 48, 1300);
-      g.font = '28px "Instrument Sans", Arial, sans-serif'; g.fillText(`${styleName(outfit.style)}, ${outfit.pieces.length} prendas, ${euro(outfit.total)}`, 48, 1356);
+      g.font = '28px "Instrument Sans", Arial, sans-serif'; g.fillText(`${styleName(outfit.style)}, ${outfit.pieces.length} prendas, ${euroApprox(outfit.total)}`, 48, 1356);
       g.fillStyle = '#5d6279'; g.font = '22px "Instrument Sans", Arial, sans-serif';
       g.fillText(outfit.pieces.some((p) => catalog.get(p.ref)?.demo) ? 'Ilustración conceptual. Productos y precios de demostración. Percha.' : `Ilustración conceptual. Precios vistos el ${seenLabel(catalog.seenAt)}. Percha.`, 48, 1440);
       setImage(c.toDataURL('image/png'));

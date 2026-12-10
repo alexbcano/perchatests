@@ -4,7 +4,7 @@ import { useApp } from '@/app/store';
 import { resolveOutfit, seenLabel } from '@/services/catalog';
 import { styleName } from '@/data/demo/styles';
 import { brandById } from '@/data/demo/brands';
-import { euro } from '@/features/outfits/engine';
+import { euro, euroApprox } from '@/features/outfits/engine';
 import { LookImage, ProductThumb, useLookHasPhotos } from './figure';
 import { cx, DemoTag, IconButton, Pill } from './primitives';
 
@@ -34,7 +34,7 @@ export function OutfitCard({ outfit, size = 'md' }: { outfit: Outfit; size?: 'sm
       <button type="button" onClick={() => openOutfit(outfit)} className="mt-3 flex flex-col items-start gap-0.5 text-left">
         <span className={cx('display leading-tight', size === 'sm' ? 'text-lg' : 'text-[1.4rem]')}>{outfit.name}</span>
         <span className="tabular flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
-          <span>{outfit.total ? euro(outfit.total) : 'Sin compras'}</span>
+          <span>{outfit.total ? euroApprox(outfit.total) : 'Sin compras'}</span>
           {outfit.fromWardrobe > 0 && <span className="inline-flex items-center gap-1"><Shirt size={12} />{outfit.fromWardrobe} tuya{outfit.fromWardrobe > 1 ? 's' : ''}</span>}
         </span>
       </button>

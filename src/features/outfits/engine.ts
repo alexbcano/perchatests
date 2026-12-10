@@ -39,6 +39,9 @@ const uniq = <T,>(xs: T[]) => Array.from(new Set(xs));
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const capFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const euro = (n: number) => (Number.isInteger(n) ? `${n} €` : `${n.toFixed(2).replace('.', ',')} €`);
+/** Total de un look redondeado a 5 €: los precios cambian y es una referencia, no el precio exacto. */
+export const roundTotal = (n: number) => (n <= 0 ? 0 : Math.max(5, Math.round(n / 5) * 5));
+export const euroApprox = (n: number) => `≈ ${roundTotal(n)} €`;
 
 // ── Color ─────────────────────────────────────────────────────────
 export function harmony(colors: ColorKey[]): number {
@@ -298,7 +301,7 @@ function reasonsFor(items: Cand[], style: StyleKey, env: { eff: GenRequest; hint
   out.push(paletteLine(items, env.eff.favColors));
   if (env.eff.budget) {
     const diff = Math.round((env.eff.budget - ev.total) * 100) / 100;
-    out.push(diff >= 0 ? `Total de ${euro(ev.total)}: ${diff < 1 ? 'justo en' : `${euro(Math.round(diff))} por debajo de`} tu presupuesto.` : `Supera tu presupuesto en ${euro(Math.round(-diff))}: no hay combinación más barata que mantenga el estilo.`);
+    out.push(diff >= 0 ? `Total de unos ${euro(roundTotal(ev.total))}: ${diff < 5 ? 'justo en' : `unos ${euro(roundTotal(diff))} por debajo de`} tu presupuesto.` : `Supera tu presupuesto en unos ${euro(roundTotal(-diff))}: no hay combinación más barata que mantenga el estilo.`);
   }
   const season = env.eff.season;
   if (season === 'verano') out.push('Tejidos ligeros y sin capa exterior para el calor.');

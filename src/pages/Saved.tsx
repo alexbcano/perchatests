@@ -7,7 +7,7 @@ import { catalog, resolveOutfit, seenLabel } from '@/services/catalog';
 import { brandById } from '@/data/demo/brands';
 import { CATEGORY_LABEL, FIT_LABEL } from '@/domain/garments';
 import { colorName } from '@/data/demo/colors';
-import { euro } from '@/features/outfits/engine';
+import { euro, euroApprox } from '@/features/outfits/engine';
 import { CONFIDENCE_LABEL, recommendSize } from '@/features/sizing/recommend';
 import { LookImage, ProductThumb } from '@/ui/figure';
 import { AVAIL, OutfitCard, ProductCard } from '@/ui/cards';
@@ -213,7 +213,7 @@ export function CompareBar() {
                 <div className="aspect-[3/4] overflow-hidden rounded-sm"><LookImage items={items} backdrop={o.backdrop} className="h-full w-full" /></div>
                 <h3 className="display text-2xl leading-tight">{o.name}</h3>
                 <dl className="tabular flex flex-col gap-1.5 text-[13px]">
-                  <div className="flex justify-between gap-2"><dt className="text-muted">Total</dt><dd className="flex items-center gap-1.5 font-medium">{euro(o.total)}{o.total === cheapest && rows.length > 1 && <Pill tone="ok">Más barato</Pill>}</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-muted">Total</dt><dd className="flex items-center gap-1.5 font-medium">{euroApprox(o.total)}{o.total === cheapest && rows.length > 1 && <Pill tone="ok">Más barato</Pill>}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Compatibilidad</dt><dd className="flex items-center gap-1.5 font-medium">{o.compat} %{o.compat === best && rows.length > 1 && <Pill tone="ok">Más afín</Pill>}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Prendas</dt><dd>{items.length}{o.fromWardrobe > 0 && `, ${o.fromWardrobe} tuyas`}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Formalidad</dt><dd>{(items.reduce((a, i) => a + i.product.formality, 0) / Math.max(1, items.length)).toFixed(1).replace('.', ',')} de 5</dd></div>

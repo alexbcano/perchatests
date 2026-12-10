@@ -4,7 +4,7 @@ import { catalog, resolveOutfit } from '@/services/catalog';
 import { STYLES, styleName } from '@/data/demo/styles';
 import { brandById } from '@/data/demo/brands';
 import { colorName } from '@/data/demo/colors';
-import { euro, rebuildOutfit, type EngineCtx } from './engine';
+import { euro, roundTotal, rebuildOutfit, type EngineCtx } from './engine';
 
 export function encodeLook(outfit: Outfit): string {
   const parts = outfit.pieces.filter((p) => !p.own).flatMap((p) => {
@@ -47,7 +47,7 @@ export function lookSummary(outfit: Outfit, wardrobe: WardrobeItem[]): string {
     '',
     ...lines,
     '',
-    `Total: ${euro(outfit.total)}`,
+    `Total aproximado: ${euro(roundTotal(outfit.total))}`,
     anyDemo ? 'Productos y precios de demostración, creados en Percha.' : 'Precios vistos el 16 nov 2026; compruébalos en cada enlace. Creado en Percha.',
   ].join('\n');
 }
