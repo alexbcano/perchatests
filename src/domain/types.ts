@@ -131,6 +131,8 @@ export interface GenRequest extends Prefs {
   count: number;
   seed: number;
   lockRefs?: string[];
+  /** Color elegido para cada prenda fijada (si tiene varios). */
+  lockColors?: Record<string, ColorKey>;
   tweak?: 'formal' | 'informal' | 'cheaper' | 'bolder' | 'color' | null;
 }
 

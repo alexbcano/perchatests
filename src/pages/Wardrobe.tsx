@@ -1,8 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
-import { Camera, ExternalLink, ImageDown, Link2, Loader2, Pencil, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Camera, ExternalLink, ImageDown, Link2, Loader2, Pencil, Plus, SlidersHorizontal, Sparkles, Trash2 } from 'lucide-react';
 import type { Category, ColorKey, GarmentType, Season, WardrobeItem } from '@/domain/types';
 import { uid, useApp } from '@/app/store';
-import { createWith } from '@/app/router';
+import { createWith, go } from '@/app/router';
+import { useAround } from './CreateAround';
+import { useCreateMode } from './Create';
 import { CATEGORY_LABEL, CATEGORY_ORDER, CATEGORY_PLURAL, GARMENT_TYPES, SEASONS, TYPE_INFO, categoryOf, currentSeason, seasonLabel, typeLabel } from '@/domain/garments';
 import { COLORS, COLOR_KEYS, colorName } from '@/data/demo/colors';
 import { wardrobeToProduct } from '@/services/catalog';
@@ -155,6 +157,13 @@ function WardrobeForm({ value, onClose, onSave, onDelete }: { value: (WardrobeIt
   return (
     <Sheet open={!!value} onClose={onClose} title={value && wasSaved ? 'Editar prenda' : 'Añadir prenda'} wide
       footer={<>{wasSaved && value ? <Button variant="ghost" className="mr-auto text-bad" onClick={() => onDelete(value)}><Trash2 size={15} />Eliminar</Button> : null}<Button variant="ghost" onClick={onClose}>Cancelar</Button><Button onClick={submit}>Guardar</Button></>}>
+      {d && wasSaved && value && (
+        <Button variant="outline" block className="mb-5" onClick={() => {
+          useAround.getState().set({ piece: { product: wardrobeToProduct(value), color: value.color, own: true }, results: [], notes: [] });
+          useCreateMode.getState().setMode('prenda');
+          onClose(); go('crear');
+        }}><Sparkles size={15} />Diseñar looks con esta prenda</Button>
+      )}
       {d && (
         <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
           <div className="flex flex-col gap-2">

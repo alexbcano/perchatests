@@ -176,7 +176,7 @@ function pick(cands: Cand[], score: (c: Cand) => number, rnd: () => number, spre
   return top[0].c;
 }
 
-function layerClash(layer: Product, top: Product): number {
+export function layerClash(layer: Product, top: Product): number {
   const bulky = ['hoodie', 'sweatshirt'];
   if (layer.type === 'blazer' && bulky.includes(top.type)) return 0.7;
   if (layer.type === 'cardigan' && [...bulky, 'knit'].includes(top.type)) return 0.7;
@@ -245,7 +245,7 @@ export function describe(items: Cand[]): string {
   return s;
 }
 
-function paletteLine(items: Cand[], favs: ColorKey[]): string {
+export function paletteLine(items: Cand[], favs: ColorKey[]): string {
   const colors = uniq(items.filter((i) => i.p.category !== 'accessory').map((i) => i.color));
   const favUsed = colors.filter((c) => favs.includes(c));
   const neutrals = colors.filter((c) => COLORS[c].family === 'neutro');
@@ -427,13 +427,22 @@ export function generateOutfits(req: GenRequest, ctx: EngineCtx): GenResult {
   const poolStats = { dropped: 0 };
   const cands = pool(env, ctx, rnd, poolStats);
   if (poolStats.dropped > 0) notes.push(`Solo usamos prendas que te valen según tus medidas: hemos dejado fuera ${poolStats.dropped} que no tienen tu talla.`);
-  const locked = (eff.lockRefs ?? []).flatMap((ref) => {
+  // Prendas fijadas: se usan siempre, aunque no sean de la temporada o vengan de una fuente no elegida.
+  const locked = (eff.lockRefs ?? []).flatMap((ref): Cand[] => {
+    const want = eff.lockColors?.[ref];
     const c = cands.find((x) => x.p.id === ref);
-    return c ? [c] : [];
+    if (c) return [want && c.p.colors.includes(want) ? { ...c, color: want } : c];
+    const w = ctx.wardrobe.find((x) => x.id === ref);
+    if (w) return [{ p: wardrobeToProduct(w), color: w.color, own: true }];
+    const p = catalog.get(ref);
+    return p ? [{ p, color: want && p.colors.includes(want) ? want : p.colors[0], own: false }] : [];
   });
+  // Si la prenda fijada no tiene la temporada pedida, se avisa.
+  for (const l of locked) if (!l.own && SIZED.includes(l.p.category) && fitVerdict(l.p, ctx.profile.measures, ctx.profile.fitPreference) === 'bad') notes.push(`${capFirst(l.p.name)} no tiene tu talla según la tabla de su marca: la incluimos porque la has elegido.`);
+  for (const l of locked) if (!l.p.seasons.includes(eff.season)) notes.push(`${capFirst(l.p.name)} no es muy de ${seasonLabel(eff.season).toLowerCase()}: los looks la incluyen igualmente porque la has elegido.`);
 
   if (eff.source === 'wardrobe') {
-    const has = (cat: Category) => cands.some((c) => c.p.category === cat);
+    const has = (cat: Category) => cands.some((c) => c.p.category === cat) || locked.some((l) => l.p.category === cat);
     if (!has('top') || !has('bottom')) {
       notes.push(`Para crear looks solo con tu armario necesitas al menos una parte de arriba y una de abajo válidas para ${seasonLabel(eff.season).toLowerCase()}. Añade prendas o usa el modo «Armario + compras».`);
       return { outfits: [], notes, hints, effective: eff };

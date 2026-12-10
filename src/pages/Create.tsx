@@ -10,9 +10,31 @@ import { go } from '@/app/router';
 import { styleName } from '@/data/demo/styles';
 import { euro } from '@/features/outfits/engine';
 import { OutfitCard } from '@/ui/cards';
+import { create } from 'zustand';
+import { CreateAround } from './CreateAround';
+import { Critique } from './Critique';
 
+export type CreateMode = 'generar' | 'prenda' | 'opinion';
+/** Modo de la pantalla Crear; se mantiene mientras la app está abierta. */
+export const useCreateMode = create<{ mode: CreateMode; setMode: (m: CreateMode) => void }>((set) => ({ mode: 'generar', setMode: (mode) => set({ mode }) }));
 
 export function Create() {
+  const mode = useCreateMode((s) => s.mode);
+  const setMode = useCreateMode((s) => s.setMode);
+  useEffect(() => { if (useApp.getState().pending) setMode('generar'); }, [setMode]);
+  return (
+    <div>
+      <PageHeader title="Crear outfit" />
+      <div className="mb-6"><Segmented<CreateMode> label="Qué quieres hacer" value={mode} onChange={setMode} options={[{ value: 'generar', label: 'Ideas' }, { value: 'prenda', label: 'Con una prenda' }, { value: 'opinion', label: 'Opinión' }]} /></div>
+      {mode === 'generar' && <Generate />}
+      {mode === 'prenda' && <CreateAround />}
+      {mode === 'opinion' && <Critique />}
+    </div>
+  );
+}
+
+
+function Generate() {
   const prefs = useApp((s) => s.prefsSlice.prefs);
   const wardrobeCount = useApp((s) => s.wardrobe.length);
   const results = useApp((s) => s.results);
@@ -55,7 +77,6 @@ export function Create() {
 
   return (
     <div>
-      <PageHeader title="Crear outfit" />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
         <form className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto xl:pb-2 xl:pr-2" onSubmit={(e) => { e.preventDefault(); run(form); }}>
           <Field id="c-text" label="¿Qué buscas?" optional>
