@@ -1,8 +1,7 @@
 import { Heart, Columns2, Shirt } from 'lucide-react';
 import type { Outfit, Product } from '@/domain/types';
 import { useApp } from '@/app/store';
-import { liveTotal, resolveOutfit, seenLabel } from '@/services/catalog';
-import { usePrices } from '@/services/prices';
+import { resolveOutfit, seenLabel } from '@/services/catalog';
 import { styleName } from '@/data/demo/styles';
 import { brandById } from '@/data/demo/brands';
 import { euro } from '@/features/outfits/engine';
@@ -17,7 +16,6 @@ export const ConceptTag = ({ className, photos }: { className?: string; photos?:
 
 export function OutfitCard({ outfit, size = 'md' }: { outfit: Outfit; size?: 'sm' | 'md' }) {
   const wardrobe = useApp((s) => s.wardrobe);
-  usePrices((s) => s.records);
   const saved = useApp((s) => s.saved.outfits.some((o) => o.id === outfit.id));
   const comparing = useApp((s) => s.compare.some((o) => o.id === outfit.id));
   const { openOutfit, toggleSaveOutfit, toggleCompare } = useApp.getState();
@@ -36,7 +34,7 @@ export function OutfitCard({ outfit, size = 'md' }: { outfit: Outfit; size?: 'sm
       <button type="button" onClick={() => openOutfit(outfit)} className="mt-3 flex flex-col items-start gap-0.5 text-left">
         <span className={cx('display leading-tight', size === 'sm' ? 'text-lg' : 'text-[1.4rem]')}>{outfit.name}</span>
         <span className="tabular flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
-          <span>{liveTotal(outfit) ? euro(liveTotal(outfit)) : 'Sin compras'}</span>
+          <span>{outfit.total ? euro(outfit.total) : 'Sin compras'}</span>
           {outfit.fromWardrobe > 0 && <span className="inline-flex items-center gap-1"><Shirt size={12} />{outfit.fromWardrobe} tuya{outfit.fromWardrobe > 1 ? 's' : ''}</span>}
         </span>
       </button>
@@ -65,7 +63,7 @@ export function ProductCard({ product, onOpen }: { product: Product; onOpen?: ()
       <div className="mt-2.5 flex flex-col gap-1">
         <span className="text-sm font-medium leading-snug">{product.name}</span>
         <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted">{brand?.name}{product.demo ? <DemoTag /> : product.seenAt && <span>visto el {seenLabel(product.seenAt)}</span>}</span>
-        <span className="tabular flex flex-wrap items-center gap-2 text-[13px]"><span className="font-medium">{product.priceFrom ? 'desde ' : ''}{euro(product.price)}</span><Pill tone={AVAIL[product.availability].tone}>{AVAIL[product.availability].label}</Pill></span>
+        <span className="tabular flex flex-wrap items-center gap-2 text-[13px]"><span className="font-medium">{euro(product.price)}</span><Pill tone={AVAIL[product.availability].tone}>{AVAIL[product.availability].label}</Pill></span>
       </div>
     </article>
   );

@@ -11,9 +11,9 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] C&A tallas grandes (2XL–6XL): no se pudo leer su guía de tallas ni el color de cada prenda. Sin añadir.
 
 ## Precios y enlaces
-- [ ] Precio actual de tres prendas de Jack & Jones que no se pudieron abrir tras el Black Friday: chaqueta acolchada (45 €), plumífero largo (83,99 €) y softshell (48,99 €). Puede que hayan vuelto a 89,99 / 119,99 / 69,99 €. Ahora se puede probar con «Comprobar precios».
+- [ ] Precio actual de tres prendas de Jack & Jones que no se pudieron abrir tras el Black Friday: chaqueta acolchada (45 €), plumífero largo (83,99 €) y softshell (48,99 €). Puede que hayan vuelto a 89,99 / 119,99 / 69,99 €.
 - [ ] Sobrecamisa marrón de Jack & Jones: el enlace es de la web de Francia; buscar la ficha española.
-- [ ] Probar el botón «Comprobar precios» en el móvil con tiendas reales y apuntar cuáles no dejan leer el precio.
+- [ ] Botón para actualizar precios cuando se pida.
 
 ## Fotos y colores
 - [ ] Fotos de Scuffers: su web no dejó leerlas.
@@ -30,7 +30,6 @@ Actualizada el 10 de diciembre de 2026.
 - [ ] Más adelante, si quieres: que una IA de verdad dé la opinión del outfit (ahora la dan reglas de estilismo dentro de la app).
 
 ## Hecho recientemente
-- [x] **Comprobar precios**: botón en cada look, en Guardados y en la ficha de una prenda. Lee el precio actual en la tienda y avisa si ha bajado o subido.
 - [x] **Opinión de tu outfit** (Crear → Opinión): nota sobre 100, qué funciona, qué mejorarías y cambios con un botón para aplicarlos.
 - [x] **Outfits alrededor de una prenda** (Crear → Con una prenda, o desde una prenda de tu armario): looks con tu ropa, comprando o mezclando.
 - [x] Chino ancho de Jack & Jones: ahora enlaza a la web española.

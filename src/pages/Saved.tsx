@@ -3,9 +3,7 @@ import { FolderPlus, Pencil, RotateCw, Trash2 } from 'lucide-react';
 import type { Collection, Product } from '@/domain/types';
 import { useApp } from '@/app/store';
 import { createWith, go } from '@/app/router';
-import { catalog, liveTotal, resolveOutfit, seenLabel } from '@/services/catalog';
-import { usePrices } from '@/services/prices';
-import { PriceCheck } from '@/ui/PriceCheck';
+import { catalog, resolveOutfit, seenLabel } from '@/services/catalog';
 import { brandById } from '@/data/demo/brands';
 import { CATEGORY_LABEL, FIT_LABEL } from '@/domain/garments';
 import { colorName } from '@/data/demo/colors';
@@ -33,9 +31,6 @@ export function Saved() {
   const [clearHist, setClearHist] = useState(false);
   const [newName, setNewName] = useState('');
   const products = saved.productIds.map((id) => catalog.get(id)).filter(Boolean) as Product[];
-  usePrices((s) => s.records);
-  // Prendas por comprar de todo lo guardado (looks y prendas sueltas), sin repetir.
-  const toBuy = Array.from(new Map([...saved.outfits.flatMap((o) => o.pieces.filter((pc) => !pc.own).map((pc) => catalog.get(pc.ref))), ...products].filter((p): p is Product => !!p).map((p) => [p.id, p])).values());
   const col = saved.collections.find((c) => c.id === openCol) ?? null;
 
   return (
@@ -45,10 +40,6 @@ export function Saved() {
         { value: 'looks', label: withCount('Looks', saved.outfits.length) }, { value: 'prendas', label: withCount('Prendas', products.length) },
         { value: 'colecciones', label: withCount('Colecciones', saved.collections.length) }, { value: 'busquedas', label: 'Historial' },
       ]} />
-
-      {(tab === 'looks' || tab === 'prendas') && toBuy.some((p) => !p.demo && p.url) && (
-        <PriceCheck className="mt-5" products={toBuy} label="Comprobar precios de lo guardado" />
-      )}
 
       <div className="mt-6">
         {tab === 'looks' && (saved.outfits.length === 0
@@ -175,9 +166,8 @@ function ProductSheet({ product, onClose, onCollect }: { product: Product | null
         <div className="aspect-square w-full overflow-hidden rounded-sm bg-tile"><ProductThumb product={product} className="h-full w-full" /></div>
         <div className="flex flex-col gap-3 text-sm">
           <p className="flex flex-wrap items-center gap-2 text-muted">{CATEGORY_LABEL[product.category]}, {brand?.name}{product.demo && <DemoTag />}</p>
-          <p className="tabular flex flex-wrap items-center gap-2"><span className="display text-3xl">{product.priceFrom ? 'desde ' : ''}{euro(product.price)}</span><Pill tone={AVAIL[product.availability].tone}>{AVAIL[product.availability].label}</Pill></p>
+          <p className="tabular flex flex-wrap items-center gap-2"><span className="display text-3xl">{euro(product.price)}</span><Pill tone={AVAIL[product.availability].tone}>{AVAIL[product.availability].label}</Pill></p>
           <p className="text-[13px] text-muted">Tienda: {product.url ? <a href={product.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-2">{brand?.store}</a> : brand?.store}. Corte {FIT_LABEL[product.fit].toLowerCase()}.{product.seenAt && ` Precio visto el ${seenLabel(product.seenAt)}.`}</p>
-          {!product.demo && <PriceCheck products={[product]} label="Comprobar precio" />}
           <div className="flex flex-wrap items-center gap-2 text-xs">{product.colors.map((c) => <span key={c} className="flex items-center gap-1.5"><ColorDot color={c} size={14} />{colorName(c)}</span>)}</div>
           <div className="flex flex-wrap gap-1.5">{product.sizes.map((s) => <span key={s.label} className={`tabular inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-sm border border-line px-2 text-xs ${s.inStock ? '' : 'text-muted line-through opacity-60'}`}>{s.label}</span>)}</div>
           {rec && (
@@ -200,7 +190,7 @@ export function CompareBar() {
   const wardrobe = useApp((s) => s.wardrobe);
   const { clearCompare, toggleCompare, openOutfit } = useApp.getState();
   if (compare.length === 0) return null;
-  const cheapest = Math.min(...compare.map((o) => liveTotal(o)));
+  const cheapest = Math.min(...compare.map((o) => o.total));
   const best = Math.max(...compare.map((o) => o.compat));
   const rows = compare.map((o) => ({ o, items: resolveOutfit(o.pieces, wardrobe) }));
   const cats = ['layer', 'top', 'bottom', 'shoes', 'accessory'] as const;
@@ -223,7 +213,7 @@ export function CompareBar() {
                 <div className="aspect-[3/4] overflow-hidden rounded-sm"><LookImage items={items} backdrop={o.backdrop} className="h-full w-full" /></div>
                 <h3 className="display text-2xl leading-tight">{o.name}</h3>
                 <dl className="tabular flex flex-col gap-1.5 text-[13px]">
-                  <div className="flex justify-between gap-2"><dt className="text-muted">Total</dt><dd className="flex items-center gap-1.5 font-medium">{euro(liveTotal(o))}{liveTotal(o) === cheapest && rows.length > 1 && <Pill tone="ok">Más barato</Pill>}</dd></div>
+                  <div className="flex justify-between gap-2"><dt className="text-muted">Total</dt><dd className="flex items-center gap-1.5 font-medium">{euro(o.total)}{o.total === cheapest && rows.length > 1 && <Pill tone="ok">Más barato</Pill>}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Compatibilidad</dt><dd className="flex items-center gap-1.5 font-medium">{o.compat} %{o.compat === best && rows.length > 1 && <Pill tone="ok">Más afín</Pill>}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Prendas</dt><dd>{items.length}{o.fromWardrobe > 0 && `, ${o.fromWardrobe} tuyas`}</dd></div>
                   <div className="flex justify-between gap-2"><dt className="text-muted">Formalidad</dt><dd>{(items.reduce((a, i) => a + i.product.formality, 0) / Math.max(1, items.length)).toFixed(1).replace('.', ',')} de 5</dd></div>

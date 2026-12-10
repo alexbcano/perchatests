@@ -2,9 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Heart, Share2, Columns2, ChevronDown, MoreHorizontal, ExternalLink, Repeat2, Trash2, Sparkles, Minus, Plus, FolderPlus, Pin, Copy, Check, Wand2 } from 'lucide-react';
 import type { ColorKey, Outfit, Piece, Product } from '@/domain/types';
 import { useApp, uid } from '@/app/store';
-import { catalog, liveTotal, resolveOutfit, seenLabel } from '@/services/catalog';
-import { usePrices } from '@/services/prices';
-import { PriceCheck } from '@/ui/PriceCheck';
+import { catalog, resolveOutfit, seenLabel } from '@/services/catalog';
 import { styleName } from '@/data/demo/styles';
 import { brandById } from '@/data/demo/brands';
 import { colorName } from '@/data/demo/colors';
@@ -37,9 +35,6 @@ export function OutfitDetail() {
   const items = useMemo(() => resolveOutfit(outfit.pieces, wardrobe), [outfit, wardrobe]);
   const hasPhotos = useLookHasPhotos(items);
   const scroller = useRef<HTMLDivElement>(null);
-  const priceRecs = usePrices((s) => s.records);
-  const total = liveTotal(outfit);
-  const checked = items.filter((i) => !i.piece.own && priceRecs[i.product.id]).length;
   useEffect(() => { scroller.current?.scrollTo({ top: 0 }); setSection(null); }, [outfit.name, outfit.style]);
   const buyCount = items.filter((i) => !i.piece.own).length;
   const real = items.some((i) => !i.product.demo && !i.piece.own);
@@ -60,17 +55,15 @@ export function OutfitDetail() {
           <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-sm lg:max-w-none">
             <LookImage items={items} backdrop={outfit.backdrop} className="anim-cover h-full w-full" label={`Imagen de ${outfit.name}`} />
             <ConceptTag photos={hasPhotos} className="absolute bottom-3 left-3" />
-            {total > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euro(total)}</span>}
+            {outfit.total > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euro(outfit.total)}</span>}
           </div>
         </div>
 
         <div className="min-w-0">
           <h1 className="display text-[2.5rem] leading-none sm:text-6xl">{outfit.name}</h1>
           <p className="tabular mt-3 text-sm text-muted">
-            {buyCount > 0 ? <><span className="font-medium text-ink">{euro(total)}</span> · {buyCount} {buyCount === 1 ? 'prenda por comprar' : 'prendas por comprar'}</> : 'Todo de tu armario'}
+            {buyCount > 0 ? <><span className="font-medium text-ink">{euro(outfit.total)}</span> · {buyCount} {buyCount === 1 ? 'prenda por comprar' : 'prendas por comprar'}</> : 'Todo de tu armario'}
           </p>
-
-          {real && <PriceCheck className="mt-3" products={items.filter((i) => !i.piece.own).map((i) => i.product)} />}
 
           <div className="mt-5"><PiecesTab outfit={outfit} items={items} /></div>
 
@@ -96,7 +89,7 @@ export function OutfitDetail() {
           </div>
 
           <p className="mt-6 text-2xs leading-relaxed text-muted">
-            {real ? (checked ? `Precios comprobados en la tienda: ${checked} de ${buyCount} prendas (cada una con su fecha al abrirla). ` : `Precios vistos el ${seenLabel(catalog.seenAt ?? items.find((i) => i.product.seenAt)?.product.seenAt)}; el vigente es el de cada tienda. `) : ''}
+            {real ? `Precios vistos el ${seenLabel(catalog.seenAt ?? items.find((i) => i.product.seenAt)?.product.seenAt)}; el vigente es el de cada tienda. ` : ''}
             {items.some((i) => i.product.demo) ? 'Incluye productos de demostración. ' : ''}
             {hasPhotos ? 'Fotos de cada prenda tomadas de su tienda.' : 'Dibujo orientativo, no es una foto de los productos.'}
           </p>
@@ -179,7 +172,7 @@ function PieceRow({ outfit, item, open, onToggle, onSwap, canRemove }: { outfit:
             {rec && rec.status === 'nochart' && <Pill>Talla: ver guía</Pill>}
           </span>
         </span>
-        <span className="tabular shrink-0 text-sm font-medium">{piece.own ? 'Ya la tienes' : `${product.priceFrom ? 'desde ' : ''}${euro(product.price)}`}</span>
+        <span className="tabular shrink-0 text-sm font-medium">{piece.own ? 'Ya la tienes' : euro(product.price)}</span>
         <ChevronDown size={17} className={cx('shrink-0 text-muted transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
@@ -344,9 +337,9 @@ function TryOnTab({ outfit, items }: { outfit: Outfit; items: Resolved[] }) {
       </div>
       <div className={cx('grid gap-3 rounded-sm bg-tile p-3', pinnedItems ? 'grid-cols-2' : 'grid-cols-1')}>
         {pinnedItems && (
-          <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={pinnedItems} className="h-[380px] w-full sm:h-[460px]" label="Combinación fijada" /><figcaption className="mt-1 text-xs text-muted">A. Fijada ({euro(liveTotal(pinned!))})</figcaption></figure>
+          <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={pinnedItems} className="h-[380px] w-full sm:h-[460px]" label="Combinación fijada" /><figcaption className="mt-1 text-xs text-muted">A. Fijada ({euro(pinned!.total)})</figcaption></figure>
         )}
-        <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={items} className="h-[380px] w-full sm:h-[460px]" label="Combinación actual sobre tu avatar" />{pinnedItems && <figcaption className="mt-1 text-xs text-muted">B. Actual ({euro(liveTotal(outfit))})</figcaption>}</figure>
+        <figure className="flex flex-col items-center"><FigureSvg dims={dims} view={view} items={items} className="h-[380px] w-full sm:h-[460px]" label="Combinación actual sobre tu avatar" />{pinnedItems && <figcaption className="mt-1 text-xs text-muted">B. Actual ({euro(outfit.total)})</figcaption>}</figure>
       </div>
       <p className="text-xs leading-relaxed text-muted">
         Avatar dibujado a escala con {profile.isExample ? 'las medidas del perfil de ejemplo' : 'tus medidas'} ({fmtLen(dims.height, profile.units)} de altura).
@@ -529,7 +522,7 @@ function ShareSheet({ open, onClose, outfit }: { open: boolean; onClose: () => v
       URL.revokeObjectURL(url);
       g.fillStyle = '#14182b';
       g.font = '900 64px Archivo, "Helvetica Neue", Arial, sans-serif'; g.fillText(outfit.name, 48, 1300);
-      g.font = '28px "Instrument Sans", Arial, sans-serif'; g.fillText(`${styleName(outfit.style)}, ${outfit.pieces.length} prendas, ${euro(liveTotal(outfit))}`, 48, 1356);
+      g.font = '28px "Instrument Sans", Arial, sans-serif'; g.fillText(`${styleName(outfit.style)}, ${outfit.pieces.length} prendas, ${euro(outfit.total)}`, 48, 1356);
       g.fillStyle = '#5d6279'; g.font = '22px "Instrument Sans", Arial, sans-serif';
       g.fillText(outfit.pieces.some((p) => catalog.get(p.ref)?.demo) ? 'Ilustración conceptual. Productos y precios de demostración. Percha.' : `Ilustración conceptual. Precios vistos el ${seenLabel(catalog.seenAt)}. Percha.`, 48, 1440);
       setImage(c.toDataURL('image/png'));

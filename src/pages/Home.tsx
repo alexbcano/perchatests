@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { baseRequest, useApp } from '@/app/store';
 import { generateOutfits, euro } from '@/features/outfits/engine';
-import { liveTotal, resolveOutfit } from '@/services/catalog';
+import { resolveOutfit } from '@/services/catalog';
 import { LookImage, useLookHasPhotos } from '@/ui/figure';
 import { ConceptTag, OutfitCard } from '@/ui/cards';
 import { Button } from '@/ui/primitives';
@@ -44,7 +44,7 @@ export function Home() {
             <LookImage items={heroItems} backdrop={hero.backdrop} className="anim-cover aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.02] sm:hidden" />
             <LookImage items={heroItems} backdrop={hero.backdrop} wide className="anim-cover hidden aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.02] sm:block" />
             <ConceptTag photos={heroPhotos} className="absolute bottom-3 left-3" />
-            {liveTotal(hero) > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euro(liveTotal(hero))}</span>}
+            {hero.total > 0 && <span className="sticker tabular absolute bottom-4 right-4 text-lg">{euro(hero.total)}</span>}
           </button>
           <div className="lg:col-span-5 lg:pb-2">
             <p className="text-sm text-muted">{heroItems.length} prendas{brands.length ? ` de ${joinEs(brands)}` : ''}</p>

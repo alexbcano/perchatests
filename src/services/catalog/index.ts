@@ -70,18 +70,6 @@ export function resolvePiece(piece: Piece, wardrobe: WardrobeItem[]): Product | 
   return catalog.get(piece.ref);
 }
 
-/** Total de lo que hay que comprar con los precios actuales (cambia si se ha comprobado algún precio). */
-export function liveTotal(outfit: { pieces: Piece[]; total: number }): number {
-  let sum = 0;
-  for (const pc of outfit.pieces) {
-    if (pc.own) continue;
-    const p = catalog.get(pc.ref);
-    if (!p) return outfit.total;
-    sum += p.price;
-  }
-  return Math.round(sum * 100) / 100;
-}
-
 export function resolveOutfit(pieces: Piece[], wardrobe: WardrobeItem[]): { piece: Piece; product: Product }[] {
   return pieces.flatMap((piece) => {
     const product = resolvePiece(piece, wardrobe);
