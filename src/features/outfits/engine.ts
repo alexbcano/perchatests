@@ -11,7 +11,11 @@ import { catalog, resolveOutfit, wardrobeToProduct } from '@/services/catalog';
 import { parseText, type TextHints } from './textQuery';
 import { fitVerdict } from '@/features/sizing/recommend';
 
-export interface EngineCtx { profile: Profile; wardrobe: WardrobeItem[]; referents: Referent[] }
+export interface EngineCtx {
+  profile: Profile; wardrobe: WardrobeItem[]; referents: Referent[];
+  /** prendas de tienda enseñadas hace poco (id → peso): se penalizan para variar entre tandas */
+  recent?: Record<string, number>;
+}
 export interface Cand { p: Product; color: ColorKey; own: boolean; fitPen?: number }
 export interface GenResult { outfits: Outfit[]; notes: string[]; hints: TextHints; effective: GenRequest }
 
@@ -83,6 +87,13 @@ interface Env {
   formalityShift: number; boldTarget: number; budget: number; priceBias?: number;
   /** amplitud de exploración al elegir piezas: sube si la primera pasada da pocas combinaciones */
   spread: number;
+  recent?: Record<string, number>;
+}
+
+/** Resta a las prendas de tienda que ya se han visto en las últimas tandas (hasta 0,6 puntos). */
+function seenPenalty(env: Env, id: string): number {
+  const w = env.recent?.[id];
+  return w ? Math.min(0.6, w * 0.2) : 0;
 }
 
 function formalityTarget(style: StyleKey, occasion: Occasion, shift: number) {
@@ -322,7 +333,7 @@ function assemble(style: StyleKey, cands: Cand[], env: Env, rnd: () => number, l
   const by = (cat: Category) => cands.filter((c) => c.p.category === cat);
   const lockedIn = (cat: Category) => locked.find((l) => l.p.category === cat);
   // En la pasada «barata» cada euro resta un poco de puntuación, para que salgan prendas más económicas.
-  const base = (c: Cand) => scorePiece(c, style, env) - (env.priceBias && !c.own ? (env.priceBias * c.p.price) / 100 : 0);
+  const base = (c: Cand) => scorePiece(c, style, env) - (env.priceBias && !c.own ? (env.priceBias * c.p.price) / 100 : 0) - (c.own ? 0 : seenPenalty(env, c.p.id));
   const ft = formalityTarget(style, env.eff.occasion, env.formalityShift);
 
   const bottom = lockedIn('bottom') ?? pick(by('bottom'), base, rnd, env.spread);
@@ -426,6 +437,8 @@ export function generateOutfits(req: GenRequest, ctx: EngineCtx): GenResult {
     boldTarget: Math.max(1, Math.min(5, eff.boldness + (eff.tweak === 'bolder' ? 1.5 : 0))),
     budget: eff.budget,
     spread: 0.34,
+    // Lo fijado por ti no se penaliza aunque ya haya salido.
+    recent: ctx.recent ? Object.fromEntries(Object.entries(ctx.recent).filter(([id]) => !(eff.lockRefs ?? []).includes(id))) : undefined,
   };
   const poolStats = { dropped: 0 };
   const cands = pool(env, ctx, rnd, poolStats);
@@ -518,7 +531,11 @@ export function generateOutfits(req: GenRequest, ctx: EngineCtx): GenResult {
         const shared = coreKey(c).filter((id) => ids.includes(id)).length;
         return shared > maxShared || shared === ids.length;
       });
-      if (!clash) chosen.push(d);
+      // Una misma prenda de tienda sale como mucho en dos looks de la tanda (en la primera vuelta, en uno).
+      const maxUse = maxShared === 1 ? 1 : maxShared === 2 ? 2 : Infinity;
+      const overused = d.items.some((i) => !i.own && i.p.category !== 'accessory' && !locked.includes(i)
+        && chosen.filter((c) => c.items.some((x) => x.p.id === i.p.id)).length >= maxUse);
+      if (!clash && !overused) chosen.push(d);
     }
     if (chosen.length >= eff.count) break;
   }

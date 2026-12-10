@@ -9,6 +9,7 @@ import { REAL_REFERENTS } from '@/data/real/referents';
 import { setCatalogMode, type CatalogMode } from '@/services/catalog';
 import { styleName } from '@/data/demo/styles';
 import { generateOutfits, type EngineCtx, type GenResult } from '@/features/outfits/engine';
+import { clearRecent, noteShown, readRecent } from '@/features/outfits/variety';
 import type { TextHints } from '@/features/outfits/textQuery';
 import { local, SLICES, type Slice, type Stored } from '@/services/storage';
 import { connectCloud, type CloudHandle } from '@/services/storage/cloud';
@@ -146,10 +147,11 @@ export const useApp = create<State>((set, get) => ({
     set({ results: [], resultNotes: [], resultHints: null });
     local.remove('session');
   },
-  ctx() { const s = get(); return { profile: s.profile, wardrobe: s.wardrobe, referents: s.saved.referents }; },
+  ctx() { const s = get(); return { profile: s.profile, wardrobe: s.wardrobe, referents: s.saved.referents, recent: readRecent() }; },
 
   generate(req, record = true) {
     const res = generateOutfits(req, get().ctx());
+    noteShown(res.outfits, req.lockRefs ?? []);
     set({ results: res.outfits, resultNotes: res.notes, resultHints: res.hints, lastRequest: req });
     local.write('session', { data: { results: res.outfits, lastRequest: req }, updatedAt: Date.now() });
     if (record && res.outfits.length) {
@@ -214,6 +216,7 @@ export const useApp = create<State>((set, get) => ({
   async resetAll() {
     SLICES.forEach((s) => local.remove(s));
     local.remove('session');
+    clearRecent();
     await cloud?.wipe();
     setCatalogMode('real');
     set({

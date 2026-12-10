@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { noteShown } from '@/features/outfits/variety';
 import { create } from 'zustand';
 import { RefreshCw, Shirt, Sparkles } from 'lucide-react';
 import type { GenRequest, Outfit, SourceMode, StyleKey } from '@/domain/types';
@@ -36,6 +37,7 @@ export function CreateAround() {
       lockRefs: [p.product.id], lockColors: { [p.product.id]: p.color }, seed: Math.floor(Math.random() * 1e9),
     };
     const res = generateOutfits(req, useApp.getState().ctx());
+    noteShown(res.outfits, req.lockRefs ?? []);
     set({ results: res.outfits, notes: res.notes });
   };
 
