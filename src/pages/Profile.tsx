@@ -196,7 +196,7 @@ export function Profile() {
           </section>
           <section>
             <h2 className="display text-2xl">Catálogo</h2>
-            <p className="mt-1 text-[13px] text-muted">{mode === 'real' ? `Tiendas reales: ${catalog.list().length} productos de hombre de ${catalog.brands().map((b) => b.name).join(', ')}. Precios leídos el ${seenLabel(catalog.seenAt)}; no se actualizan solos.` : 'Catálogo de demostración: marcas y productos ficticios, útil para probar todos los estilos y las tablas de tallas.'}</p>
+            <p className="mt-1 text-[13px] text-muted">{mode === 'real' ? `Tiendas reales: ${catalog.list().length} productos de hombre de ${catalog.brands().map((b) => b.name).join(', ')}. Precios leídos el ${seenLabel(catalog.seenAt)}. No se actualizan solos: en un look o en Guardados pulsa «Comprobar precios» para leer el precio actual en cada tienda.` : 'Catálogo de demostración: marcas y productos ficticios, útil para probar todos los estilos y las tablas de tallas.'}</p>
             <div className="mt-3"><Segmented label="Catálogo" value={mode} onChange={(m) => { useApp.getState().setCatalog(m); notify(m === 'real' ? 'Catálogo de tiendas reales activado' : 'Catálogo de demostración activado'); }} options={[{ value: 'real', label: 'Tiendas reales' }, { value: 'demo', label: 'Demostración' }]} /></div>
           </section>
         </div>

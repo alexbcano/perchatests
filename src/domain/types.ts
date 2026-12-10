@@ -70,6 +70,8 @@ export interface Product {
   imageUrl?: string;
   /** Catálogo real: fecha en la que se leyó el precio en la tienda (AAAA-MM-DD) */
   seenAt?: string;
+  /** true si la tienda tiene varios precios para esta ficha y se muestra el más bajo */
+  priceFrom?: boolean;
   /** Catálogo real: nombres de color tal como los da la tienda */
   colorNames?: string[];
   /** Catálogo real: la tabla de tallas de la marca no aplica a este producto */
